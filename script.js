@@ -510,19 +510,23 @@ const createOriginGlobe = () => {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
     const markerPosition = latLonToVector(THREE, latitude + 1.2, longitude + 1.1, sphereRadius * 1.42);
+    const isArabic = document.documentElement.lang.toLowerCase().startsWith('ar');
 
     canvas.width = 256;
     canvas.height = 96;
-    context.font = '700 34px IBM Plex Mono, monospace';
+    context.font = isArabic ? '700 28px Arial, sans-serif' : '700 34px IBM Plex Mono, monospace';
+    context.direction = isArabic ? 'rtl' : 'ltr';
     context.textAlign = 'center';
     context.textBaseline = 'middle';
     context.fillStyle = 'rgba(6, 11, 24, 0.78)';
     context.strokeStyle = 'rgba(244, 184, 96, 0.82)';
     context.lineWidth = 2;
-    context.strokeRect(52, 22, 152, 52);
-    context.fillRect(52, 22, 152, 52);
+    const labelX = isArabic ? 12 : 52;
+    const labelWidth = isArabic ? 232 : 152;
+    context.strokeRect(labelX, 22, labelWidth, 52);
+    context.fillRect(labelX, 22, labelWidth, 52);
     context.fillStyle = '#f4b860';
-    context.fillText(label, 128, 50);
+    context.fillText(label, 128, 50, labelWidth - 16);
 
     const texture = new THREE.CanvasTexture(canvas);
     texture.needsUpdate = true;
@@ -577,7 +581,8 @@ const createOriginGlobe = () => {
 
     markerGroup.add(buildOmanPulse(THREE));
     markerGroup.add(marker);
-    markerGroup.add(buildCountryLabel(THREE, 'OMAN', omanCoordinates.lat, omanCoordinates.lon));
+    const countryLabel = document.documentElement.lang.toLowerCase().startsWith('ar') ? 'سلطنة عُمان' : 'OMAN';
+    markerGroup.add(buildCountryLabel(THREE, countryLabel, omanCoordinates.lat, omanCoordinates.lon));
     markerGroup.add(new THREE.Line(
       pinGeometry,
       new THREE.LineBasicMaterial({
