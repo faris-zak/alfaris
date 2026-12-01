@@ -1,3 +1,25 @@
+const frontEndJourney = document.querySelector('[data-frontend-journey]');
+if (frontEndJourney) {
+  const updateFrontEndJourney = () => {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Muscat', year: 'numeric', month: 'numeric',
+    }).formatToParts(new Date());
+    const date = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+    const years = Number(date.year) - 2021 - (Number(date.month) < 2 ? 1 : 0);
+    if (years < 1) return;
+
+    if (document.documentElement.lang === 'ar') {
+      const number = new Intl.NumberFormat('ar-OM', { numberingSystem: 'arab' }).format(years);
+      const unit = years % 100 >= 3 && years % 100 <= 10 ? 'سنوات' : 'سنة';
+      frontEndJourney.textContent = `رحلتي في تطوير الواجهات: ${number} ${unit} منذ فبراير ٢٠٢١`;
+    } else {
+      frontEndJourney.textContent = `Front-end journey: ${years} ${years === 1 ? 'year' : 'years'} since February 2021`;
+    }
+  };
+  updateFrontEndJourney();
+  window.addEventListener('pageshow', updateFrontEndJourney);
+}
+
 const fieldJournalDate = document.querySelector('[data-field-journal-date]');
 if (fieldJournalDate) {
   const now = new Date();

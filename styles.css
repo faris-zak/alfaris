@@ -80,6 +80,7 @@ h1, h2, h3 { line-height: .98; }
 h1 { max-width: 800px; margin-bottom: 1.55rem; font-size: clamp(2.6rem, 5.7vw, 5.25rem); letter-spacing: -.07em; }
 h1 em { color: var(--cyan); font-style: normal; }
 .hero__intro { max-width: 680px; margin-bottom: 1.4rem; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.7; }
+.hero__experience { margin: -.6rem 0 1.4rem; color: var(--cyan); font-size: .9rem; line-height: 1.6; }
 
 .hero__direction { margin: 1.1rem 0 0; color: var(--muted); font-size: .94rem; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
