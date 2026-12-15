@@ -1,11 +1,11 @@
-const CACHE_NAME = 'afm-field-notes-v36';
+const CACHE_NAME = 'afm-field-notes-v37';
 
 const APP_SHELL = [
   './',
   './index.html',
   './ar/',
   './cv.html',
-  './styles.css?v=26',
+  './styles.css?v=27',
   './script.js?v=28',
   './site.webmanifest',
   './assets/fonts/thmanyah-sans/thmanyahsans-Regular.woff2',
