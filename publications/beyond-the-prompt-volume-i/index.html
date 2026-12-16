@@ -37,6 +37,37 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="/styles.css?v=27" />
+    <style>
+      .print-waitlist {
+        margin-top: clamp(1.5rem, 4vw, 2.5rem);
+        padding: clamp(1.25rem, 4vw, 2.5rem);
+        border: 1px solid var(--line);
+        background: var(--ink-raised);
+      }
+      .print-waitlist h2 {
+        margin: 0 0 .6rem;
+        color: var(--paper);
+        font-size: clamp(1.45rem, 3vw, 2rem);
+        letter-spacing: -.03em;
+        line-height: 1.25;
+      }
+      .print-waitlist h2:lang(ar) { letter-spacing: normal; }
+      .print-waitlist__details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.1rem 2rem;
+        margin-bottom: 1.25rem;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .print-waitlist__details p { margin: 0; }
+      .print-waitlist .button { flex-wrap: wrap; }
+      .print-waitlist .button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+
+      @media (max-width: 600px) {
+        .print-waitlist__details { grid-template-columns: 1fr; }
+      }
+    </style>
 
     <script type="application/ld+json">
       {
@@ -113,6 +144,24 @@
           <p class="publication__disclosure">This publication was developed with AI-assisted writing and editorial support under the author's direction. The experiences, decisions, and responsibility for its content remain with the author.</p>
         </div>
       </article>
+
+      <section id="print-waitlist" class="print-waitlist" aria-labelledby="print-waitlist-title print-waitlist-title-ar">
+        <div class="print-waitlist__details">
+          <div>
+            <h2 id="print-waitlist-title">Printed copy waitlist</h2>
+            <p>Complimentary printed copies are for collection in Oman only. Choose Arabic or English and tick the signing option if you’d like a signed copy.</p>
+          </div>
+          <div lang="ar" dir="rtl">
+            <h2 id="print-waitlist-title-ar">نسخة ورقية للإهداء</h2>
+            <p>النسخ الورقية المطبوعة للإهداء داخل سلطنة عُمان فقط. اختر العربية أو الإنجليزية، وحدّد خيار التوقيع إذا رغبت في نسخة موقّعة.</p>
+          </div>
+        </div>
+        <a class="button button--quiet" href="https://docs.google.com/forms/d/e/1FAIpQLScnttTBN8wUaBsD7lb7gWreeDpdQnO8hSYIZ-RdqSzPa5ERVQ/viewform">
+          <span>Join the waitlist</span>
+          <span aria-hidden="true">·</span>
+          <span lang="ar" dir="rtl">سجّل اهتمامك</span>
+        </a>
+      </section>
     </main>
   </body>
 </html>
